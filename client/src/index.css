@@ -1,3 +1,132 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Custom animations for better drag and drop experience */
+@layer utilities {
+  .transform-gpu {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+  
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Smooth drag and drop animations */
+@keyframes dragStart {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+}
+
+@keyframes dragEnd {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes dropZoneHighlight {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+  }
+  100% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 8px rgba(99, 102, 241, 0);
+  }
+}
+
+.drag-start {
+  animation: dragStart 0.2s ease-out forwards;
+}
+
+.drag-end {
+  animation: dragEnd 0.3s ease-out forwards;
+}
+
+.drop-zone-active {
+  animation: dropZoneHighlight 0.6s ease-out infinite;
+}
+
+/* Smooth transitions for task movements */
+.task-move {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced hover effects */
+.hover-lift {
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Prevent page compression on zoom */
+html {
+  min-width: 100%;
+  overflow-x: auto;
+  width: 100%;
+}
+
+body {
+  min-width: 100%;
+  overflow-x: auto;
+  width: 100%;
+}
+
+#root {
+  min-width: 100%;
+  width: 100%;
+}
+
+/* Mobile-optimized touch interactions */
+@media (max-width: 768px) {
+  .touch-action-none {
+    touch-action: none;
+  }
+  
+  .drag-handle {
+    touch-action: none;
+  }
+}
+
+/* Responsive zoom handling */
+@media (min-width: 1024px) {
+  .zoom-responsive {
+    min-width: 100%;
+    width: 100%;
+  }
+}
+
+/* Prevent horizontal scrolling on smaller screens */
+@media (max-width: 1023px) {
+  .container-responsive {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+}
